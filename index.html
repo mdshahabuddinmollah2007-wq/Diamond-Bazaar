@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diamond Bazar | Fast FF Top-Up</title>
+    <style>
+        :root { --primary: #00d2ff; --bg: #0f172a; --card: #1e293b; --bkash: #d12053; --nagad: #f7941d; }
+        body { font-family: 'Segoe UI', sans-serif; background-color: var(--bg); color: white; margin: 0; text-align: center; }
+        header { background: #1e293b; padding: 30px; border-bottom: 4px solid var(--primary); }
+        .logo { font-size: 2.5em; font-weight: bold; color: var(--primary); text-transform: uppercase; letter-spacing: 2px; }
+        .container { padding: 20px; max-width: 500px; margin: auto; }
+        
+        .section-box { background: var(--card); padding: 20px; border-radius: 15px; margin-bottom: 20px; text-align: left; border: 1px solid #334155; }
+        input, select { padding: 12px; width: 100%; border-radius: 8px; border: 1px solid #334155; background: #0f172a; color: white; box-sizing: border-box; margin-top: 5px; }
+        
+        .package-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        .package-card { background: #334155; border: 2px solid transparent; border-radius: 10px; padding: 15px; cursor: pointer; text-align: center; transition: 0.2s; }
+        .package-card.active { border-color: var(--primary); background: #1e293b; box-shadow: 0 0 10px var(--primary); }
+        
+        .method { padding: 15px; border-radius: 8px; cursor: pointer; font-weight: bold; flex: 1; text-align: center; }
+        .bkash { background: var(--bkash); }
+        .nagad { background: var(--nagad); }
+        .method.selected { border: 2px solid white; transform: translateY(-3px); }
+
+        .order-btn { background: var(--primary); color: #000; border: none; padding: 18px; font-size: 1.2em; border-radius: 10px; cursor: pointer; width: 100%; font-weight: bold; margin-top: 10px; }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="logo">DIAMOND BAZAR</div>
+    <p>সবচেয়ে নিরাপদ ও দ্রুত টপ-আপ সার্ভিস</p>
+</header>
+
+<div class="container">
+    <div class="section-box">
+        <label>১. প্লেয়ার আইডি (Player ID)</label>
+        <input type="number" id="playerID" placeholder="যেমন: 123456789">
+    </div>
+
+    <div class="section-box">
+        <label>২. প্যাকেজ সিলেক্ট করুন</label><br><br>
+        <div class="package-grid">
+            <div class="package-card" onclick="setPkg(this, '১১০ ডায়মন্ড', '৮৫')">💎 ১১০<br><b>৮৫ ৳</b></div>
+            <div class="package-card" onclick="setPkg(this, '৩৩০ ডায়মন্ড', '২৫০')">💎 ৩৩০<br><b>২৫০ ৳</b></div>
+            <div class="package-card" onclick="setPkg(this, 'উইকলি', '১৬০')">🛡️ উইকলি<br><b>১৬০ ৳</b></div>
+            <div class="package-card" onclick="setPkg(this, 'মান্থলি', '৭৯০')">👑 মান্থলি<br><b>৭৯০ ৳</b></div>
+        </div>
+    </div>
+
+    <div class="section-box">
+        <label>৩. পেমেন্ট মেথড</label>
+        <div style="display: flex; gap: 10px; margin-top: 10px;">
+            <div class="method bkash" id="m-bkash" onclick="setMethod('bkash')">বিকাশ</div>
+            <div class="method nagad" id="m-nagad" onclick="setMethod('nagad')">নগদ</div>
+        </div>
+        <div id="pay-info" style="display:none; margin-top: 15px; background: #0f172a; padding: 10px; border-radius: 8px;">
+            <p>নাম্বার: <b style="color:yellow">আপনার_নাম্বার</b> (Personal)</p>
+            <input type="text" id="trxID" placeholder="ট্রানজেকশন আইডি (TrxID)">
+        </div>
+    </div>
+
+    <button class="order-btn" onclick="sendOrder()">অর্ডার কনফার্ম করুন</button>
+</div>
+
+<script>
+    let pName = "", pPrice = "", pMethod = "";
+    function setPkg(el, n, p) {
+        document.querySelectorAll('.package-card').forEach(c => c.classList.remove('active'));
+        el.classList.add('active'); pName = n; pPrice = p;
+    }
+    function setMethod(m) {
+        document.querySelectorAll('.method').forEach(btn => btn.classList.remove('selected'));
+        document.getElementById('m-' + m).classList.add('selected');
+        document.getElementById('pay-info').style.display = 'block';
+        pMethod = m;
+    }
+    function sendOrder() {
+        const id = document.getElementById('playerID').value;
+        const trx = document.getElementById('trxID').value;
+        if(!id || !pName || !pMethod || !trx) { alert("সবগুলো তথ্য দিন!"); return; }
+        const msg = `*Diamond Bazar Order*%0AID: ${id}%0APackage: ${pName}%0APrice: ${pPrice}TK%0AMethod: ${pMethod}%0ATrxID: ${trx}`;
+        window.open(`https://wa.me/8801XXXXXXXXX?text=${msg}`); // এখানে আপনার নাম্বার দিন
+    }
+</script>
+
+</body>
+</html>
